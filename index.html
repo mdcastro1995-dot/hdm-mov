@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=VT323&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-0tVoGzcD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CC3aq0XB.css">
+  <script type="module" crossorigin src="./assets/index-B69WzYz2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CLu26abV.css">
 </head>
 <body data-style="normal">
   <div class="screen" id="screen">
@@ -36,6 +36,8 @@
     <!-- Capas de los estilos de transmision (vhs, cine, en vivo, camara de seguridad...) -->
     <div class="fx" aria-hidden="true">
       <i class="fx-scan"></i><i class="fx-grain"></i><i class="fx-vig"></i><i class="fx-bars"></i>
+      <!-- Borde de pelicula del super 8: lo dibuja film.js sobre la imagen visible -->
+      <div class="fx-film" id="fxFilm"><canvas id="filmGate"></canvas></div>
       <span class="fx-tl" id="fxTL"></span><span class="fx-br" id="fxBR"></span>
       <div class="fx-ticker"><span id="fxTicker"></span></div>
     </div>
