@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=VT323&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-9xkk8eiz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cqrqsmac.css">
+  <script type="module" crossorigin src="./assets/index-DEIlIA4n.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DWhgWZqu.css">
 </head>
 <body data-style="normal">
   <div class="screen" id="screen">
@@ -71,6 +71,7 @@
     <div class="r-row r-main">
       <button type="button" class="r-btn power" data-act="power" aria-label="Encender o apagar">⏻</button>
       <button type="button" class="r-btn" data-act="mute" data-i18n="rMute">mute</button>
+      <button type="button" class="r-btn" data-act="info">info</button>
       <button type="button" class="r-btn" data-act="prev">CH −</button>
       <button type="button" class="r-btn" data-act="next">CH +</button>
     </div>
@@ -87,7 +88,7 @@
       <button type="button" class="r-btn" data-digit="1">1</button><button type="button" class="r-btn" data-digit="2">2</button><button type="button" class="r-btn" data-digit="3">3</button><button type="button" class="r-btn" data-digit="4">4</button><button type="button" class="r-btn" data-digit="5">5</button>
       <button type="button" class="r-btn" data-digit="6">6</button><button type="button" class="r-btn" data-digit="7">7</button><button type="button" class="r-btn" data-digit="8">8</button><button type="button" class="r-btn" data-digit="9">9</button><button type="button" class="r-btn" data-digit="0">0</button>
     </div>
-    <label class="r-slider tune"><span data-i18n="rTune">sintonía</span><input type="range" id="tuneDial" min="1" max="5" step="0.01" value="1" /></label>
+    <label class="r-slider tune"><span data-i18n="rTune">sintonía</span><input type="range" id="tuneDial" min="1" max="6" step="0.01" value="1" /></label>
     </section>
     <section class="r-sec" data-sec="picture">
     <p class="r-label" data-i18n="rPicture">imagen</p>
@@ -142,8 +143,15 @@
       <!-- Invitacion al sonido: la tele arranca muda (lo exige el navegador); se va al elegir sonido -->
       <button type="button" class="sound-ask" id="soundAsk" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundAskText">ver con sonido</span></button>
       <div class="meta"><span class="ch" id="ch">CH 01</span><span class="kind" id="kind"></span><a class="kind watch" id="watchOn" target="_blank" rel="noopener"></a></div>
-      <h1 id="title"></h1>
+      <!-- Tocar el titulo abre la ficha del canal, como el boton INFO de una canalera: de que se
+           trata, quien lo hizo y que viene despues. No aparece sola y queda abierta al zapear -->
+      <h1><button type="button" class="title-btn" id="titleBtn" aria-expanded="false" aria-controls="info"><span id="title"></span></button></h1>
       <div class="progress"><i id="bar"></i></div>
+      <div class="info" id="info" hidden>
+        <p class="info-about" id="infoAbout"></p>
+        <p class="info-credit" id="infoCredit"></p>
+        <p class="info-next" id="infoNext"></p>
+      </div>
     </section>
 
     <section class="chat" id="chat" aria-label="Chat con la tele">
@@ -178,12 +186,12 @@
 
     <ul class="about-stats">
       <li><b id="statChannels">32</b> <span data-i18n="statChannels">canales en la tele</span></li>
-      <li><b id="statShorts">5</b> <span data-i18n="statShorts">cortos completos</span></li>
+      <li><b id="statShorts">6</b> <span data-i18n="statShorts">cortos completos</span></li>
       <li><b>+150</b> <span data-i18n="statGens">generaciones</span></li>
     </ul>
 
     <h3 data-i18n="onNow">en la tele ahora</h3>
-    <p class="about-series" data-i18n="series"><b>pokémon.</b> personajes de videojuego viviendo el día a día: un asado en el barrio, una noche en méxico, un día de playa en brasil y un robo con persecución en vice city.<br /><br /><b>cavernícola.</b> un spot: un cavernícola consigue una campera amarilla, sale al frío y termina pintado en la pared de la cueva.</p>
+    <p class="about-series" data-i18n="series"><b>pokémon.</b> personajes de videojuego viviendo el día a día: un asado en el barrio, una noche en méxico, un día de playa en brasil y un robo con persecución en vice city.<br /><br /><b>cavernícola.</b> un spot: un cavernícola consigue una campera amarilla, sale al frío y termina pintado en la pared de la cueva.<br /><br /><b>remontar.</b> una animación: en la rambla de montevideo, un chico intenta remontar una cometa de papel de diario. no hay viento… hasta que lo hay.</p>
 
     <h3 data-i18n="howTitle">cómo se hace</h3>
     <ol class="about-steps" data-i18n="steps">
