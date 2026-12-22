@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=VT323&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-0BNrl3Zi.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C03F72qQ.css">
+  <script type="module" crossorigin src="./assets/index-C14_A8MG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BqIIYLDx.css">
 </head>
 <body data-style="normal">
   <div class="screen" id="screen">
@@ -46,6 +46,8 @@
 
   <header class="top">
     <button class="logo" id="logo" type="button" aria-label="Qué es hdm.mov"><img src="./brand/avatar.png" alt="" width="34" height="34" />hdm.mov</button>
+    <!-- Que es el sitio, siempre a la vista: aca en la compu; en pantallas angostas, arriba del chat -->
+    <p class="tagline" data-i18n="tagline">videos con ia para marcas, artistas y creadores</p>
     <!-- En el celular la barra se parte en dos filas: redes y contacto junto al logo, botones de la tele debajo -->
     <div class="top-right">
       <div class="tv-btns">
@@ -56,70 +58,14 @@
       </div>
       <div class="me-btns">
         <nav class="links" id="links" aria-label="Redes"></nav>
-        <button type="button" class="social contact-btn" id="contactBtn" aria-label="Contacto" title="Contacto">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
-        </button>
+        <button type="button" class="contact-btn" id="contactBtn" data-i18n="contactCta">hacé tu video</button>
       </div>
     </div>
   </header>
 
-  <!-- Control remoto: botones, numeros, sintonia, perillas de imagen, colores, estilos y efectos -->
-  <aside class="remote" id="remote" hidden aria-label="Control remoto">
-    <div class="remote-head">
-      <b data-i18n="remoteTitle">control remoto</b>
-      <span class="remote-ch" id="remoteCh"></span>
-      <button type="button" class="r-btn" id="remoteClose" aria-label="Cerrar">×</button>
-    </div>
-    <div class="r-row r-main">
-      <button type="button" class="r-btn power" data-act="power" aria-label="Encender o apagar">⏻</button>
-      <button type="button" class="r-btn" data-act="mute" data-i18n="rMute">mute</button>
-      <button type="button" class="r-btn" data-act="info">info</button>
-      <button type="button" class="r-btn" data-act="prev">CH −</button>
-      <button type="button" class="r-btn" data-act="next">CH +</button>
-    </div>
-    <!-- En el celular las secciones van en pestañas (una a la vez) para que el control no tape la tele;
-         en la compu se ven todas juntas como siempre -->
-    <nav class="r-tabs" aria-label="Secciones del control">
-      <button type="button" data-tab="channels" data-i18n="rChannels">canales</button>
-      <button type="button" data-tab="picture" data-i18n="rPicture">imagen</button>
-      <button type="button" data-tab="modes" data-i18n="rModes">modos</button>
-      <button type="button" data-tab="effects" data-i18n="rEffects">efectos</button>
-    </nav>
-    <section class="r-sec" data-sec="channels">
-    <div class="keypad">
-      <button type="button" class="r-btn" data-digit="1">1</button><button type="button" class="r-btn" data-digit="2">2</button><button type="button" class="r-btn" data-digit="3">3</button><button type="button" class="r-btn" data-digit="4">4</button><button type="button" class="r-btn" data-digit="5">5</button>
-      <button type="button" class="r-btn" data-digit="6">6</button><button type="button" class="r-btn" data-digit="7">7</button><button type="button" class="r-btn" data-digit="8">8</button><button type="button" class="r-btn" data-digit="9">9</button><button type="button" class="r-btn" data-digit="0">0</button>
-    </div>
-    <label class="r-slider tune"><span data-i18n="rTune">sintonía</span><input type="range" id="tuneDial" min="1" max="7" step="0.01" value="1" /></label>
-    </section>
-    <section class="r-sec" data-sec="picture">
-    <p class="r-label" data-i18n="rPicture">imagen</p>
-    <label class="r-slider"><span data-i18n="rHue">color</span><input type="range" id="hue" min="-180" max="180" value="0" /></label>
-    <label class="r-slider"><span data-i18n="rSat">intensidad</span><input type="range" id="sat" min="0" max="250" value="100" /></label>
-    <label class="r-slider"><span data-i18n="rBright">brillo</span><input type="range" id="bright" min="40" max="160" value="100" /></label>
-    <label class="r-slider"><span data-i18n="rContrast">contraste</span><input type="range" id="contrast" min="40" max="200" value="100" /></label>
-    <div class="swatches" id="swatches"></div>
-    </section>
-    <section class="r-sec" data-sec="modes">
-    <p class="r-label" data-i18n="rModes">modos</p>
-    <div class="modes" id="modes"></div>
-    </section>
-    <section class="r-sec" data-sec="effects">
-    <p class="r-label" data-i18n="rEffects">efectos</p>
-    <div class="r-row wrap">
-      <button type="button" class="r-btn" data-act="slow" data-i18n="rSlow">lento</button>
-      <button type="button" class="r-btn" data-act="fast" data-i18n="rFast">rápido</button>
-      <button type="button" class="r-btn" data-act="mirror" data-i18n="rMirror">espejo</button>
-      <button type="button" class="r-btn" data-act="zoom">zoom</button>
-      <button type="button" class="r-btn" data-act="random" data-i18n="rRandom">al azar</button>
-      <button type="button" class="r-btn" data-act="zap" data-i18n="rZap">zapping loco</button>
-    </div>
-    <div class="r-row wrap">
-      <button type="button" class="r-btn danger" data-act="break" data-i18n="rBreak">romper la tele</button>
-      <button type="button" class="r-btn" data-act="reset">normal</button>
-    </div>
-    </section>
-  </aside>
+  <!-- Control remoto (desde el 19/12): uno angosto como de verdad, con encendido, canal y
+       estilo. main.js lo arma. Lo demas (perillas, colores, efectos) se pide escribiendo en el chat -->
+  <aside class="remote" id="remote" hidden aria-label="Control remoto"></aside>
 
   <!-- Canal que todavia no existe: placa de "proximamente" con la idea del visitante -->
   <div class="soon" id="soon" hidden>
@@ -158,6 +104,7 @@
     </section>
 
     <section class="chat" id="chat" aria-label="Chat con la tele">
+      <p class="tagline" data-i18n="tagline">videos con ia para marcas, artistas y creadores</p>
       <ol class="log" id="log" aria-live="polite"></ol>
       <div class="quick" id="quick"></div>
       <form class="prompt" id="prompt" autocomplete="off">
@@ -227,8 +174,10 @@
     </label>
     <div class="contact-actions">
       <a class="pill big" id="briefSend" href="#" target="_blank" rel="noopener" data-i18n="briefSend">enviar por mail</a>
-      <a class="mail" id="mail" href="#" target="_blank" rel="noopener"></a>
+      <a class="pill big" id="briefIg" href="#" target="_blank" rel="noopener" data-i18n="briefIg">escribir por instagram</a>
+      <button type="button" class="mail" id="mail"></button>
     </div>
+    <p class="contact-said" id="contactSaid" role="status"></p>
   </article>
 
 </body>
