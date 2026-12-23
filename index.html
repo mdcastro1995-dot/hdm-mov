@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=VT323&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-C14_A8MG.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BqIIYLDx.css">
+  <script type="module" crossorigin src="./assets/index-Bi3xexFK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DLVJtmGP.css">
 </head>
 <body data-style="normal">
   <div class="screen" id="screen">
@@ -52,7 +52,7 @@
     <div class="top-right">
       <div class="tv-btns">
         <button type="button" id="sound" class="pill" aria-pressed="false">sonido: no</button>
-        <button type="button" id="remoteBtn" class="pill" data-i18n="remote">control</button>
+        <button type="button" id="remoteBtn" class="pill" aria-expanded="false" aria-controls="remote" data-i18n="remote">control</button>
         <button type="button" id="guideBtn" class="pill" data-i18n="guide">guía</button>
         <button type="button" id="langBtn" class="pill lang"></button>
       </div>
@@ -94,7 +94,10 @@
       <!-- Tocar el titulo abre la ficha del canal, como el boton INFO de una canalera: de que se
            trata, quien lo hizo y que viene despues. No aparece sola y queda abierta al zapear -->
       <h1><button type="button" class="title-btn" id="titleBtn" aria-expanded="false" aria-controls="info"><span id="title"></span></button></h1>
-      <div class="progress"><i id="bar"></i></div>
+      <div class="play-row">
+        <button type="button" class="play" id="play" aria-label="pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="i-play" d="M8 4.5v15l12-7.5z" /></svg></button>
+        <div class="progress"><i id="bar"></i></div>
+      </div>
       <div class="info" id="info" hidden>
         <p class="info-about" id="infoAbout"></p>
         <p class="info-credit" id="infoCredit"></p>
@@ -117,20 +120,22 @@
     <nav class="rail" id="rail" aria-label="Canales"></nav>
   </div>
 
-  <div class="guide" id="guide" hidden>
+  <p class="sr" id="nowOn" aria-live="polite"></p>
+
+  <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
     <div class="guide-head">
-      <div><h2 data-i18n="guideTitle">guía de canales</h2><p id="bio"></p></div>
+      <div><h2 id="guideTitle" data-i18n="guideTitle">guía de canales</h2><p id="bio"></p></div>
       <button type="button" class="pill" id="guideClose" data-i18n="close">cerrar</button>
     </div>
-    <div class="guide-groups" id="grid"></div>
+    <div class="guide-grid" id="grid"></div>
   </div>
 
-  <article class="about" id="about" hidden>
+  <div class="about" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
     <div class="about-top">
       <button type="button" class="pill" id="aboutClose" data-i18n="backTv">← volver a la tele</button>
       <nav class="links" id="aboutLinks" aria-label="Redes"></nav>
     </div>
-    <h2 class="about-title"><img src="./brand/avatar.png" alt="" width="240" height="240" />hdm.mov</h2>
+    <h2 class="about-title" id="aboutTitle"><img src="./brand/avatar.png" alt="" width="240" height="240" />hdm.mov</h2>
     <p class="about-lead" data-i18n="aboutLead">videos con ia para marcas, artistas y creadores.</p>
     <p class="about-text" data-i18n="aboutText">hago videos con inteligencia artificial: personajes, lugares y escenas que no se pueden filmar, o que filmarlas costaría una fortuna. esta tele es el portfolio: cada canal es un trabajo terminado.</p>
 
@@ -158,15 +163,15 @@
       <summary data-i18n="funTitle">trucos de la tele, para jugar</summary>
       <ul class="about-fun" id="aboutFun"></ul>
     </details>
-  </article>
+  </div>
 
-  <article class="contact" id="contact" hidden>
+  <div class="contact" id="contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
     <div class="about-top">
       <button type="button" class="pill" id="contactClose" data-i18n="backTv">← volver a la tele</button>
       <nav class="links" id="contactLinks" aria-label="Redes"></nav>
     </div>
     <p class="eyebrow" data-i18n="contactEyebrow">contacto</p>
-    <h2 data-i18n="contactTitle">¿hacemos algo?</h2>
+    <h2 id="contactTitle" data-i18n="contactTitle">¿hacemos algo?</h2>
     <p class="contact-text" data-i18n="contactText">marcas, artistas, agencias o una idea suelta. contame qué querés ver y lo armamos con ia.</p>
     <label class="brief">
       <span data-i18n="briefLabel">tu idea</span>
@@ -178,7 +183,7 @@
       <button type="button" class="mail" id="mail"></button>
     </div>
     <p class="contact-said" id="contactSaid" role="status"></p>
-  </article>
+  </div>
 
 </body>
 </html>
