@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=VT323&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-BZ1QDZle.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DLVJtmGP.css">
+  <script type="module" crossorigin src="./assets/index-DAQ50Mpn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-m1XtxgvT.css">
 </head>
 <body data-style="normal">
   <div class="screen" id="screen">
@@ -52,13 +52,12 @@
     <div class="top-right">
       <div class="tv-btns">
         <button type="button" id="sound" class="pill" aria-pressed="false">sonido: no</button>
-        <button type="button" id="remoteBtn" class="pill" aria-expanded="false" aria-controls="remote" data-i18n="remote">control</button>
         <button type="button" id="guideBtn" class="pill" data-i18n="guide">guía</button>
         <button type="button" id="langBtn" class="pill lang"></button>
       </div>
       <div class="me-btns">
         <nav class="links" id="links" aria-label="Redes"></nav>
-        <button type="button" class="contact-btn" id="contactBtn" data-i18n="contactCta">hacé tu video</button>
+        <button type="button" class="contact-btn" id="contactBtn" data-i18n="contactCta">trabajemos juntos</button>
       </div>
     </div>
   </header>
@@ -66,20 +65,6 @@
   <!-- Control remoto (desde el 19/12): uno angosto como de verdad, con encendido, canal y
        estilo. main.js lo arma. Lo demas (perillas, colores, efectos) se pide escribiendo en el chat -->
   <aside class="remote" id="remote" hidden aria-label="Control remoto"></aside>
-
-  <!-- Canal que todavia no existe: placa de "proximamente" con la idea del visitante -->
-  <div class="soon" id="soon" hidden>
-    <i class="fx-grain"></i>
-    <div class="soon-card">
-      <p class="soon-tag"><span class="ch">CH ??</span> <span data-i18n="soonTag">próximamente en hdm.mov</span></p>
-      <h2 id="soonTitle"></h2>
-      <p class="soon-text" data-i18n="soonText">un canal hecho con ia, a pedido. todavía no existe: puede ser tuyo.</p>
-      <div class="soon-actions">
-        <button type="button" class="pill big" id="soonMake" data-i18n="soonMake">hacelo realidad</button>
-        <button type="button" class="pill" id="soonBack" data-i18n="backTv">← volver a la tele</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Numero de canal en pantalla, como en una tele (al tipear numeros) -->
   <p class="osd" id="osd" aria-hidden="true"></p>
@@ -90,7 +75,7 @@
     <section class="caption" id="caption">
       <!-- Invitacion al sonido: la tele arranca muda (lo exige el navegador); se va al elegir sonido -->
       <button type="button" class="sound-ask" id="soundAsk" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundAskText">ver con sonido</span></button>
-      <div class="meta"><span class="ch" id="ch">CH 01</span><span class="kind" id="kind"></span><a class="kind watch" id="watchOn" target="_blank" rel="noopener"></a></div>
+      <div class="meta"><span class="ch" id="ch">CH 01</span><span class="kind" id="kind"></span></div>
       <!-- Tocar el titulo abre la ficha del canal, como el boton INFO de una canalera: de que se
            trata, quien lo hizo y que viene despues. No aparece sola y queda abierta al zapear -->
       <h1><button type="button" class="title-btn" id="titleBtn" aria-expanded="false" aria-controls="info"><span id="title"></span></button></h1>
@@ -99,6 +84,7 @@
         <div class="progress"><i id="bar"></i></div>
       </div>
       <div class="info" id="info" hidden>
+        <button type="button" class="info-x" id="infoClose" aria-label="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         <p class="info-about" id="infoAbout"></p>
         <p class="info-credit" id="infoCredit"></p>
         <p class="info-note" id="infoNote" hidden></p>
@@ -177,6 +163,19 @@
       <span data-i18n="briefLabel">tu idea</span>
       <textarea id="brief" rows="4" placeholder="quiero un video para…" data-i18n-ph="briefPh"></textarea>
     </label>
+    <!-- Opcionales: se suman al mensaje para que el pedido llegue completo. Mas de un formato vale -->
+    <div class="brief-more">
+      <fieldset id="briefFormat">
+        <legend data-i18n="formatLabel">formato</legend>
+        <label><input type="checkbox" /><span data-i18n="formatV">vertical</span></label>
+        <label><input type="checkbox" /><span data-i18n="formatH">horizontal</span></label>
+        <label><input type="checkbox" /><span data-i18n="formatS">cuadrado</span></label>
+      </fieldset>
+      <label class="brief-when">
+        <span data-i18n="whenLabel">para cuándo</span>
+        <input id="briefWhen" maxlength="80" placeholder="una fecha, un mes o sin apuro" data-i18n-ph="whenPh" />
+      </label>
+    </div>
     <div class="contact-actions">
       <a class="pill big" id="briefSend" href="#" target="_blank" rel="noopener" data-i18n="briefSend">enviar por mail</a>
       <a class="pill big" id="briefIg" href="#" target="_blank" rel="noopener" data-i18n="briefIg">escribir por instagram</a>
