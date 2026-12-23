@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=VT323&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-DAQ50Mpn.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-m1XtxgvT.css">
+  <script type="module" crossorigin src="./assets/index-DPRhqVtq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bwl4mO_B.css">
 </head>
 <body data-style="normal">
   <div class="screen" id="screen">
@@ -140,7 +140,7 @@
 
     <div class="about-cta">
       <p data-i18n="ctaText">¿tenés una marca, una idea o un personaje? hagámoslo video.</p>
-      <button type="button" class="pill big" id="aboutContact" data-i18n="ctaBtn">hablemos</button>
+      <button type="button" class="pill big" id="aboutContact" data-i18n="contactCta">trabajemos juntos</button>
     </div>
 
     <p class="about-note" data-i18n="seriesNote">los fan films y los spots no oficiales de este sitio no fueron encargados ni están avalados por las marcas que aparecen.</p>
@@ -157,29 +157,15 @@
       <nav class="links" id="contactLinks" aria-label="Redes"></nav>
     </div>
     <p class="eyebrow" data-i18n="contactEyebrow">contacto</p>
-    <h2 id="contactTitle" data-i18n="contactTitle">¿hacemos algo?</h2>
+    <h2 id="contactTitle" data-i18n="contactCta">trabajemos juntos</h2>
     <p class="contact-text" data-i18n="contactText">marcas, artistas, agencias o una idea suelta. contame qué querés ver y lo armamos con ia.</p>
     <label class="brief">
       <span data-i18n="briefLabel">tu idea</span>
-      <textarea id="brief" rows="4" placeholder="quiero un video para…" data-i18n-ph="briefPh"></textarea>
+      <textarea id="brief" rows="4" placeholder="quiero un video para… (dejame tu mail o instagram para responderte)" data-i18n-ph="briefPh"></textarea>
     </label>
-    <!-- Opcionales: se suman al mensaje para que el pedido llegue completo. Mas de un formato vale -->
-    <div class="brief-more">
-      <fieldset id="briefFormat">
-        <legend data-i18n="formatLabel">formato</legend>
-        <label><input type="checkbox" /><span data-i18n="formatV">vertical</span></label>
-        <label><input type="checkbox" /><span data-i18n="formatH">horizontal</span></label>
-        <label><input type="checkbox" /><span data-i18n="formatS">cuadrado</span></label>
-      </fieldset>
-      <label class="brief-when">
-        <span data-i18n="whenLabel">para cuándo</span>
-        <input id="briefWhen" maxlength="80" placeholder="una fecha, un mes o sin apuro" data-i18n-ph="whenPh" />
-      </label>
-    </div>
     <div class="contact-actions">
-      <a class="pill big" id="briefSend" href="#" target="_blank" rel="noopener" data-i18n="briefSend">enviar por mail</a>
-      <a class="pill big" id="briefIg" href="#" target="_blank" rel="noopener" data-i18n="briefIg">escribir por instagram</a>
-      <button type="button" class="mail" id="mail"></button>
+      <button type="button" class="pill big" id="briefSend" data-i18n="briefSend">enviar</button>
+      <a class="mail" id="mail" href="#"></a>
     </div>
     <p class="contact-said" id="contactSaid" role="status"></p>
   </div>
