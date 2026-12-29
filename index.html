@@ -1,21 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="./">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>hdm.mov · videos made with ai</title>
-  <meta name="description" content="hdm.mov: ai videos for brands, artists and creators, shown on a tv you can zap through." />
+  <meta name="description" content="ai videos for brands, artists and creators. zap through the work like a tv." />
+  <script>(()=>{const u=new URL(location.href),q=u.searchParams.get('lang');let s=null;try{if(q==='es'||q==='en')localStorage.setItem('hdm-idioma',q);s=localStorage.getItem('hdm-idioma')}catch{}if((q||s)==='es'){u.searchParams.delete('lang');location.replace(new URL("./es/",u.origin+u.pathname).href+u.search+u.hash)}})()</script>
+  <link rel="canonical" href="https://hdmmov.com/" />
+  <link rel="alternate" hreflang="en" href="https://hdmmov.com/" />
+  <link rel="alternate" hreflang="es" href="https://hdmmov.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://hdmmov.com/" />
+  <meta property="og:url" content="https://hdmmov.com/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hdmmov.com/#hdm","name":"hdm.mov","url":"https://hdmmov.com/","logo":"https://hdmmov.com/apple-touch-icon.png","email":"hdm.mov@gmail.com","sameAs":["https://www.instagram.com/hdm.mov"]},{"@type":"WebSite","name":"hdm.mov","url":"https://hdmmov.com/","description":"ai videos for brands, artists and creators. zap through the work like a tv.","inLanguage":"en","publisher":{"@id":"https://hdmmov.com/#hdm"}}]}</script>
   <meta name="theme-color" content="#000000" />
-  <!-- Marca: la hiena de hdm.mov (kit en ~/Desktop/HDM MOV/Logo/hdm-hiena-kit; versiones web en public/brand) -->
   <link rel="icon" href="./favicon.png" type="image/png" sizes="64x64" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <!-- Vista previa al compartir el link (WhatsApp, IG, X). En ingles, el idioma predeterminado.
-       La imagen necesita la direccion completa: el build la arma con SITE_URL (ver vite.config.js) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="hdm.mov" />
   <meta property="og:title" content="hdm.mov · videos made with ai" />
   <meta property="og:description" content="ai videos for brands, artists and creators. zap through the work like a tv." />
-  <meta property="og:image" content="https://mdcastro1995-dot.github.io/hdm-mov/og.jpg" />
+  <meta property="og:image" content="https://hdmmov.com/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="a caveman in a yellow puffer jacket next to his cave painting, on the hdm.mov tv" />
@@ -33,10 +37,8 @@
     <video id="next" playsinline muted preload="auto" aria-hidden="true"></video>
     <video id="prev" playsinline muted preload="auto" aria-hidden="true"></video>
     <canvas id="static" aria-hidden="true"></canvas>
-    <!-- Capas de los estilos de transmision (vhs, cine, en vivo, camara de seguridad...) -->
     <div class="fx" aria-hidden="true">
       <i class="fx-scan"></i><i class="fx-grain"></i><i class="fx-vig"></i><i class="fx-bars"></i>
-      <!-- Borde de pelicula del super 8: lo dibuja film.js sobre la imagen visible -->
       <div class="fx-film" id="fxFilm"><canvas id="filmGate"></canvas></div>
       <span class="fx-tl" id="fxTL"></span><span class="fx-br" id="fxBR"></span>
       <div class="fx-ticker"><span id="fxTicker"></span></div>
@@ -46,39 +48,28 @@
 
   <header class="top">
     <button class="logo" id="logo" type="button" aria-label="Qué es hdm.mov"><img src="./brand/avatar.png" alt="" width="34" height="34" />hdm.mov</button>
-    <!-- Que es el sitio, siempre a la vista: aca en la compu; en pantallas angostas, arriba del chat -->
-    <p class="tagline" data-i18n="tagline">videos con ia para marcas, artistas y creadores</p>
-    <!-- En el celular la barra se parte en dos filas: redes y contacto junto al logo, botones de la tele debajo -->
+    <p class="tagline" data-i18n="tagline">ai videos for brands, artists and creators</p>
     <div class="top-right">
       <div class="tv-btns">
         <button type="button" id="sound" class="pill" aria-pressed="false">sonido: no</button>
-        <button type="button" id="guideBtn" class="pill" data-i18n="guide">guía</button>
+        <button type="button" id="guideBtn" class="pill" data-i18n="guide">guide</button>
         <button type="button" id="langBtn" class="pill lang"></button>
       </div>
       <div class="me-btns">
         <nav class="links" id="links" aria-label="Redes"></nav>
-        <button type="button" class="contact-btn" id="contactBtn" data-i18n="contactCta">trabajemos juntos</button>
+        <button type="button" class="contact-btn" id="contactBtn" data-i18n="contactCta">let’s work together</button>
       </div>
     </div>
   </header>
-
-  <!-- Control remoto (desde el 19/12): uno angosto como de verdad, con encendido, canal y
-       estilo. main.js lo arma. Lo demas (perillas, colores, efectos) se pide escribiendo en el chat -->
   <aside class="remote" id="remote" hidden aria-label="Control remoto"></aside>
-
-  <!-- Numero de canal en pantalla, como en una tele (al tipear numeros) -->
   <p class="osd" id="osd" aria-hidden="true"></p>
-  <!-- Tele rota: aviso grande en el centro, para que se entienda que es un juego y hay que pegarle -->
   <p class="hit-hint" id="hitHint" aria-live="polite"></p>
 
   <div class="bottom">
     <section class="caption" id="caption">
-      <!-- Invitacion al sonido: la tele arranca muda (lo exige el navegador); se va al elegir sonido -->
       <button type="button" class="sound-ask" id="soundAsk" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundAskText">ver con sonido</span></button>
       <div class="meta"><span class="ch" id="ch">CH 01</span><span class="kind" id="kind"></span></div>
-      <!-- Tocar el titulo abre la ficha del canal, como el boton INFO de una canalera: de que se
-           trata, quien lo hizo y que viene despues. No aparece sola y queda abierta al zapear -->
-      <h1><button type="button" class="title-btn" id="titleBtn" aria-expanded="false" aria-controls="info"><span id="title"></span></button></h1>
+      <h1><button type="button" class="title-btn" id="titleBtn" aria-expanded="false" aria-controls="info"><span id="title">hdm.mov · videos made with ai</span></button></h1>
       <div class="play-row">
         <button type="button" class="play" id="play" aria-label="pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="i-play" d="M8 4.5v15l12-7.5z" /></svg></button>
         <div class="progress"><i id="bar"></i></div>
@@ -93,78 +84,73 @@
     </section>
 
     <section class="chat" id="chat" aria-label="Chat con la tele">
-      <p class="tagline" data-i18n="tagline">videos con ia para marcas, artistas y creadores</p>
+      <p class="tagline" data-i18n="tagline">ai videos for brands, artists and creators</p>
       <ol class="log" id="log" aria-live="polite"></ol>
       <div class="quick" id="quick"></div>
       <form class="prompt" id="prompt" autocomplete="off">
-        <label for="q" class="sr" data-i18n="askLabel">Escribile a la tele</label>
-        <input id="q" placeholder="escribile a la tele…" data-i18n-ph="askPh" enterkeyhint="send" />
+        <label for="q" class="sr" data-i18n="askLabel">Talk to the tv</label>
+        <input id="q" placeholder="talk to the tv…" data-i18n-ph="askPh" enterkeyhint="send" />
         <button type="submit" aria-label="Enviar">↑</button>
       </form>
     </section>
 
-    <nav class="rail" id="rail" aria-label="Canales"></nav>
+    <nav class="rail" id="rail" aria-label="Canales"><a href="./works/caveman-yellow-jacket/">the caveman and the yellow jacket</a> <a href="./works/ice-age-drip/">ice age: drip</a> <a href="./works/neighborhood-pokemon/">neighborhood pokémon</a> <a href="./works/pokemon-in-mexico/">pokémon in mexico</a> <a href="./works/pokemon-in-brazil/">pokémon in brazil</a> <a href="./works/pokemon-in-vice-city/">pokémon in vice city</a> <a href="./works/remontar/">remontar</a> <a href="./works/snowman-burglar/">the snowman burglar</a> <a href="./works/top-cat-new-business/">top cat: new business</a> <a href="./works/harry-potter-christmas/">harry potter: christmas</a></nav>
   </div>
 
   <p class="sr" id="nowOn" aria-live="polite"></p>
 
   <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
     <div class="guide-head">
-      <div><h2 id="guideTitle" data-i18n="guideTitle">guía de canales</h2><p id="bio"></p></div>
-      <button type="button" class="pill" id="guideClose" data-i18n="close">cerrar</button>
+      <div><h2 id="guideTitle" data-i18n="guideTitle">channel guide</h2><p id="bio"></p></div>
+      <button type="button" class="pill" id="guideClose" data-i18n="close">close</button>
     </div>
     <div class="guide-grid" id="grid"></div>
   </div>
 
   <div class="about" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
     <div class="about-top">
-      <button type="button" class="pill" id="aboutClose" data-i18n="backTv">← volver a la tele</button>
+      <button type="button" class="pill" id="aboutClose" data-i18n="backTv">← back to the tv</button>
       <nav class="links" id="aboutLinks" aria-label="Redes"></nav>
     </div>
     <h2 class="about-title" id="aboutTitle"><img src="./brand/avatar.png" alt="" width="240" height="240" />hdm.mov</h2>
-    <p class="about-lead" data-i18n="aboutLead">videos con ia para marcas, artistas y creadores.</p>
-    <p class="about-text" data-i18n="aboutText">hago videos con inteligencia artificial: personajes, lugares y escenas que no se pueden filmar, o que filmarlas costaría una fortuna. esta tele es el portfolio: cada canal es un trabajo terminado.</p>
+    <p class="about-lead" data-i18n="aboutLead">ai videos for brands, artists and creators.</p>
+    <p class="about-text" data-i18n="aboutText">i make videos with artificial intelligence: characters, places and scenes that can’t be filmed, or would cost a fortune to film. this tv is the portfolio: every channel is a finished piece.</p>
 
     <ul class="about-stats">
-      <li><b id="statChannels">10</b> <span data-i18n="statChannels">trabajos en la tele</span></li>
-      <li><b id="statMinutes">6</b> <span data-i18n="statMinutes">minutos de video</span></li>
+      <li><b id="statChannels">10</b> <span data-i18n="statChannels">works on the tv</span></li>
+      <li><b id="statMinutes">6</b> <span data-i18n="statMinutes">minutes of video</span></li>
     </ul>
 
-    <h3 data-i18n="howTitle">cómo trabajo</h3>
-    <ol class="about-steps" data-i18n="steps">
-      <li><b>la idea.</b> me contás qué querés contar, o la armamos juntos desde cero.</li>
-      <li><b>los cuadros.</b> antes de animar te muestro los personajes y las imágenes clave, para aprobar.</li>
-      <li><b>el video.</b> movimiento, montaje, sonido y color.</li>
-      <li><b>la entrega.</b> en horizontal, vertical o cuadrado, listo para publicar.</li>
-    </ol>
+    <h3 data-i18n="howTitle">how i work</h3>
+    <ol class="about-steps" data-i18n="steps"><li><b>the idea.</b> you tell me what you want to say, or we build it together from scratch.</li><li><b>the frames.</b> before animating, i show you the characters and key images to sign off on.</li><li><b>the video.</b> motion, editing, sound and color.</li><li><b>the delivery.</b> horizontal, vertical or square, ready to post.</li></ol>
 
     <div class="about-cta">
-      <p data-i18n="ctaText">¿tenés una marca, una idea o un personaje? hagámoslo video.</p>
-      <button type="button" class="pill big" id="aboutContact" data-i18n="contactCta">trabajemos juntos</button>
+      <p data-i18n="ctaText">got a brand, an idea or a character? let’s make it a video.</p>
+      <button type="button" class="pill big" id="aboutContact" data-i18n="contactCta">let’s work together</button>
     </div>
 
-    <p class="about-note" data-i18n="seriesNote">los fan films y los spots no oficiales de este sitio no fueron encargados ni están avalados por las marcas que aparecen.</p>
+    <p class="about-note" data-i18n="seriesNote">the fan films and spec ads on this site were not commissioned or endorsed by the brands that appear.</p>
 
     <details class="about-more">
-      <summary data-i18n="funTitle">trucos de la tele, para jugar</summary>
+      <summary data-i18n="funTitle">tv tricks, just for fun</summary>
       <ul class="about-fun" id="aboutFun"></ul>
     </details>
   </div>
 
   <div class="contact" id="contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
     <div class="about-top">
-      <button type="button" class="pill" id="contactClose" data-i18n="backTv">← volver a la tele</button>
+      <button type="button" class="pill" id="contactClose" data-i18n="backTv">← back to the tv</button>
       <nav class="links" id="contactLinks" aria-label="Redes"></nav>
     </div>
-    <p class="eyebrow" data-i18n="contactEyebrow">contacto</p>
-    <h2 id="contactTitle" data-i18n="contactCta">trabajemos juntos</h2>
-    <p class="contact-text" data-i18n="contactText">marcas, artistas, agencias o una idea suelta. contame qué querés ver y lo armamos con ia.</p>
+    <p class="eyebrow" data-i18n="contactEyebrow">contact</p>
+    <h2 id="contactTitle" data-i18n="contactCta">let’s work together</h2>
+    <p class="contact-text" data-i18n="contactText">brands, artists, agencies or just an idea. tell me what you want to see and we’ll make it with ai.</p>
     <label class="brief">
-      <span data-i18n="briefLabel">tu idea</span>
-      <textarea id="brief" rows="4" placeholder="quiero un video para… (dejame tu mail o instagram para responderte)" data-i18n-ph="briefPh"></textarea>
+      <span data-i18n="briefLabel">your idea</span>
+      <textarea id="brief" rows="4" placeholder="i want a video for… (leave your email or instagram so i can reply)" data-i18n-ph="briefPh"></textarea>
     </label>
     <div class="contact-actions">
-      <button type="button" class="pill big" id="briefSend" data-i18n="briefSend">enviar</button>
+      <button type="button" class="pill big" id="briefSend" data-i18n="briefSend">send</button>
       <a class="mail" id="mail" href="#"></a>
     </div>
     <p class="contact-said" id="contactSaid" role="status"></p>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-work="harry-potter-navidad">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>harry potter: christmas · ai short film · hdm.mov</title>
+  <meta name="description" content="harry shows up on the estate for christmas with a broken broom, hagrid lights the grill with a dragon and the presents are a little off. made with ai by hdm.mov." />
+  <script>(()=>{const u=new URL(location.href),q=u.searchParams.get('lang');let s=null;try{if(q==='es'||q==='en')localStorage.setItem('hdm-idioma',q);s=localStorage.getItem('hdm-idioma')}catch{}if((q||s)==='es'){u.searchParams.delete('lang');location.replace(new URL("../../es/trabajos/harry-potter-navidad/",u.origin+u.pathname).href+u.search+u.hash)}})()</script>
+  <link rel="canonical" href="https://hdmmov.com/works/harry-potter-christmas/" />
+  <link rel="alternate" hreflang="en" href="https://hdmmov.com/works/harry-potter-christmas/" />
+  <link rel="alternate" hreflang="es" href="https://hdmmov.com/es/trabajos/harry-potter-navidad/" />
+  <link rel="alternate" hreflang="x-default" href="https://hdmmov.com/works/harry-potter-christmas/" />
+  <meta property="og:url" content="https://hdmmov.com/works/harry-potter-christmas/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"harry potter: christmas","description":"harry shows up on the estate for christmas with a broken broom, hagrid lights the grill with a dragon and the presents are a little off. fan film, not affiliated with warner bros. or j.k. rowling.","thumbnailUrl":["https://hdmmov.com/media/harry-potter-navidad.jpg","https://hdmmov.com/og/harry-potter-navidad-en.jpg"],"uploadDate":"2026-12-28T21:47:31-03:00","duration":"PT32S","contentUrl":"https://hdmmov.com/media/harry-potter-navidad.mp4","url":"https://hdmmov.com/works/harry-potter-christmas/","inLanguage":"en","creator":{"@type":"Organization","@id":"https://hdmmov.com/#hdm","name":"hdm.mov","url":"https://hdmmov.com/","logo":"https://hdmmov.com/apple-touch-icon.png","email":"hdm.mov@gmail.com","sameAs":["https://www.instagram.com/hdm.mov"]}}</script>
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="hdm.mov" />
+  <meta property="og:title" content="harry potter: christmas · ai short film" />
+  <meta property="og:description" content="harry shows up on the estate for christmas with a broken broom, hagrid lights the grill with a dragon and the presents are a little off. made with ai by hdm.mov." />
+  <meta property="og:image" content="https://hdmmov.com/og/harry-potter-navidad-en.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="harry shows up on the estate for christmas with a broken broom, hagrid lights the grill with a dragon and the presents are a little off." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=VT323&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="../../assets/index-Bd4bT6oy.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/index-Bwl4mO_B.css">
+</head>
+<body data-style="normal">
+  <div class="screen" id="screen">
+    <canvas id="fill" aria-hidden="true"></canvas>
+    <video id="tv" playsinline muted preload="auto"></video>
+    <video id="next" playsinline muted preload="auto" aria-hidden="true"></video>
+    <video id="prev" playsinline muted preload="auto" aria-hidden="true"></video>
+    <canvas id="static" aria-hidden="true"></canvas>
+    <div class="fx" aria-hidden="true">
+      <i class="fx-scan"></i><i class="fx-grain"></i><i class="fx-vig"></i><i class="fx-bars"></i>
+      <div class="fx-film" id="fxFilm"><canvas id="filmGate"></canvas></div>
+      <span class="fx-tl" id="fxTL"></span><span class="fx-br" id="fxBR"></span>
+      <div class="fx-ticker"><span id="fxTicker"></span></div>
+    </div>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+
+  <header class="top">
+    <button class="logo" id="logo" type="button" aria-label="Qué es hdm.mov"><img src="../../brand/avatar.png" alt="" width="34" height="34" />hdm.mov</button>
+    <p class="tagline" data-i18n="tagline">ai videos for brands, artists and creators</p>
+    <div class="top-right">
+      <div class="tv-btns">
+        <button type="button" id="sound" class="pill" aria-pressed="false">sonido: no</button>
+        <button type="button" id="guideBtn" class="pill" data-i18n="guide">guide</button>
+        <button type="button" id="langBtn" class="pill lang"></button>
+      </div>
+      <div class="me-btns">
+        <nav class="links" id="links" aria-label="Redes"></nav>
+        <button type="button" class="contact-btn" id="contactBtn" data-i18n="contactCta">let’s work together</button>
+      </div>
+    </div>
+  </header>
+  <aside class="remote" id="remote" hidden aria-label="Control remoto"></aside>
+  <p class="osd" id="osd" aria-hidden="true"></p>
+  <p class="hit-hint" id="hitHint" aria-live="polite"></p>
+
+  <div class="bottom">
+    <section class="caption" id="caption">
+      <button type="button" class="sound-ask" id="soundAsk" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundAskText">ver con sonido</span></button>
+      <div class="meta"><span class="ch" id="ch">CH 01</span><span class="kind" id="kind"></span></div>
+      <h1><button type="button" class="title-btn" id="titleBtn" aria-expanded="false" aria-controls="info"><span id="title">harry potter: christmas</span></button></h1>
+      <div class="play-row">
+        <button type="button" class="play" id="play" aria-label="pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="i-play" d="M8 4.5v15l12-7.5z" /></svg></button>
+        <div class="progress"><i id="bar"></i></div>
+      </div>
+      <div class="info" id="info" hidden>
+        <button type="button" class="info-x" id="infoClose" aria-label="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        <p class="info-about" id="infoAbout">harry shows up on the estate for christmas with a broken broom, hagrid lights the grill with a dragon and the presents are a little off.</p>
+        <p class="info-credit" id="infoCredit"></p>
+        <p class="info-note" id="infoNote" hidden></p>
+        <p class="info-next" id="infoNext"></p>
+      </div>
+    </section>
+
+    <section class="chat" id="chat" aria-label="Chat con la tele">
+      <p class="tagline" data-i18n="tagline">ai videos for brands, artists and creators</p>
+      <ol class="log" id="log" aria-live="polite"></ol>
+      <div class="quick" id="quick"></div>
+      <form class="prompt" id="prompt" autocomplete="off">
+        <label for="q" class="sr" data-i18n="askLabel">Talk to the tv</label>
+        <input id="q" placeholder="talk to the tv…" data-i18n-ph="askPh" enterkeyhint="send" />
+        <button type="submit" aria-label="Enviar">↑</button>
+      </form>
+    </section>
+
+    <nav class="rail" id="rail" aria-label="Canales"><a href="../../works/caveman-yellow-jacket/">the caveman and the yellow jacket</a> <a href="../../works/ice-age-drip/">ice age: drip</a> <a href="../../works/neighborhood-pokemon/">neighborhood pokémon</a> <a href="../../works/pokemon-in-mexico/">pokémon in mexico</a> <a href="../../works/pokemon-in-brazil/">pokémon in brazil</a> <a href="../../works/pokemon-in-vice-city/">pokémon in vice city</a> <a href="../../works/remontar/">remontar</a> <a href="../../works/snowman-burglar/">the snowman burglar</a> <a href="../../works/top-cat-new-business/">top cat: new business</a> <a href="../../works/harry-potter-christmas/">harry potter: christmas</a></nav>
+  </div>
+
+  <p class="sr" id="nowOn" aria-live="polite"></p>
+
+  <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+    <div class="guide-head">
+      <div><h2 id="guideTitle" data-i18n="guideTitle">channel guide</h2><p id="bio"></p></div>
+      <button type="button" class="pill" id="guideClose" data-i18n="close">close</button>
+    </div>
+    <div class="guide-grid" id="grid"></div>
+  </div>
+
+  <div class="about" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+    <div class="about-top">
+      <button type="button" class="pill" id="aboutClose" data-i18n="backTv">← back to the tv</button>
+      <nav class="links" id="aboutLinks" aria-label="Redes"></nav>
+    </div>
+    <h2 class="about-title" id="aboutTitle"><img src="../../brand/avatar.png" alt="" width="240" height="240" />hdm.mov</h2>
+    <p class="about-lead" data-i18n="aboutLead">ai videos for brands, artists and creators.</p>
+    <p class="about-text" data-i18n="aboutText">i make videos with artificial intelligence: characters, places and scenes that can’t be filmed, or would cost a fortune to film. this tv is the portfolio: every channel is a finished piece.</p>
+
+    <ul class="about-stats">
+      <li><b id="statChannels">10</b> <span data-i18n="statChannels">works on the tv</span></li>
+      <li><b id="statMinutes">6</b> <span data-i18n="statMinutes">minutes of video</span></li>
+    </ul>
+
+    <h3 data-i18n="howTitle">how i work</h3>
+    <ol class="about-steps" data-i18n="steps"><li><b>the idea.</b> you tell me what you want to say, or we build it together from scratch.</li><li><b>the frames.</b> before animating, i show you the characters and key images to sign off on.</li><li><b>the video.</b> motion, editing, sound and color.</li><li><b>the delivery.</b> horizontal, vertical or square, ready to post.</li></ol>
+
+    <div class="about-cta">
+      <p data-i18n="ctaText">got a brand, an idea or a character? let’s make it a video.</p>
+      <button type="button" class="pill big" id="aboutContact" data-i18n="contactCta">let’s work together</button>
+    </div>
+
+    <p class="about-note" data-i18n="seriesNote">the fan films and spec ads on this site were not commissioned or endorsed by the brands that appear.</p>
+
+    <details class="about-more">
+      <summary data-i18n="funTitle">tv tricks, just for fun</summary>
+      <ul class="about-fun" id="aboutFun"></ul>
+    </details>
+  </div>
+
+  <div class="contact" id="contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+    <div class="about-top">
+      <button type="button" class="pill" id="contactClose" data-i18n="backTv">← back to the tv</button>
+      <nav class="links" id="contactLinks" aria-label="Redes"></nav>
+    </div>
+    <p class="eyebrow" data-i18n="contactEyebrow">contact</p>
+    <h2 id="contactTitle" data-i18n="contactCta">let’s work together</h2>
+    <p class="contact-text" data-i18n="contactText">brands, artists, agencies or just an idea. tell me what you want to see and we’ll make it with ai.</p>
+    <label class="brief">
+      <span data-i18n="briefLabel">your idea</span>
+      <textarea id="brief" rows="4" placeholder="i want a video for… (leave your email or instagram so i can reply)" data-i18n-ph="briefPh"></textarea>
+    </label>
+    <div class="contact-actions">
+      <button type="button" class="pill big" id="briefSend" data-i18n="briefSend">send</button>
+      <a class="mail" id="mail" href="#"></a>
+    </div>
+    <p class="contact-said" id="contactSaid" role="status"></p>
+  </div>
+
+</body>
+</html>
