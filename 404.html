@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>no signal · hdm.mov</title>
+<link rel="icon" href="https://hdmmov.com/favicon.png" type="image/png" sizes="64x64" /><link rel="apple-touch-icon" href="https://hdmmov.com/apple-touch-icon.png" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#000000" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.logo { display: inline-flex; align-items: center; gap: 8px; background: #000; color: #fff; font-weight: 900; font-size: 20px; letter-spacing: -.04em; text-decoration: none; padding: 4px 12px 4px 6px; }
+.logo img { width: 34px; height: 34px; }
+.pill { display: inline-block; background: #e8f420; color: #000; font-weight: 700; font-size: 16px; padding: 12px 18px; border-radius: 10px; text-decoration: none; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+html, body { height: 100%; }
+body { background: #000; color: #fff; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .34; image-rendering: pixelated; }
+main { position: relative; min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px; padding: 18px clamp(16px, 2vw, 28px) clamp(28px, 6vh, 64px); }
+.ch { display: inline-block; background: #e8f420; color: #000; font-weight: 900; font-size: 14px; padding: 4px 8px; border-radius: 6px; }
+h1 { font-size: clamp(64px, 15vw, 190px); font-weight: 900; letter-spacing: -.06em; line-height: .84; margin: 12px 0 .22em; }
+p { font-size: 18px; line-height: 1.4; max-width: 34ch; margin-bottom: 22px; }
+</style>
+</head>
+<body>
+<canvas id="n" width="160" height="90" aria-hidden="true"></canvas>
+<main>
+<a class="logo" href="https://hdmmov.com/"><img src="https://hdmmov.com/brand/avatar.png" alt="" />hdm.mov</a>
+<div><span class="ch">CH 404</span><h1 id="h">no signal</h1><p id="p">there’s nothing on this channel. the works are on the tv.</p><a class="pill" id="b" href="https://hdmmov.com/">back to the tv</a></div>
+</main>
+<script>
+let es = location.pathname.startsWith('/es/')
+try { es = es || localStorage.getItem('hdm-idioma') === 'es' } catch {}
+if (es) {
+  document.documentElement.lang = 'es'; document.title = 'sin señal · hdm.mov'
+  h.textContent = 'sin señal'; p.textContent = 'en este canal no hay nada. los trabajos están en la tele.'; b.textContent = 'volver a la tele'
+  b.href = document.querySelector('.logo').href = 'https://hdmmov.com/es/'
+}
+const c = n.getContext('2d'), d = c.createImageData(160, 90)
+const draw = () => { for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 255 } c.putImageData(d, 0, 0) }
+draw()
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(draw, 70)
+</script>
+</body>
+</html>
